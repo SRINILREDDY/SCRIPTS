@@ -2,10 +2,15 @@
 
 url="$1"
 
-if curl -Ss --max-time 5 -o /dev/null "$url"; then
+if ! "$status" curl -Ss --max-time 5 -o /dev/null "$url"; then
+    echo "request failed"
+    exit 1
+fi
+
+if [ "$status" = "200" ]; then
     echo "url is reachable"
     exit 0
 else
     echo "url is not reachable"
-    exit 1
+    exit 2
 fi
