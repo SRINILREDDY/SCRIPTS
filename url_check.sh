@@ -2,7 +2,7 @@
 
 url="$1"
 
-if ! "$status" curl -Ss --max-time 5 -o /dev/null "$url"; then
+if ! status=$(curl -Ss --max-time 5 -o /dev/null -w "%{http_code}" "$url"); then
     echo "request failed"
     exit 1
 fi
